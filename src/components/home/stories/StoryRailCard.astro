@@ -2,6 +2,8 @@
 // Dependencies
 import { Image } from "emdash/ui";
 
+import { STORY_RAIL_PHOTO_SIZES } from "./constants";
+
 // Components
 import DutchOnlyMark from "../../site/DutchOnlyMark.astro";
 
@@ -33,15 +35,15 @@ const { story, class: className } = Astro.props;
   <Image
     image={story.image}
     alt=""
-    sizes="156px"
+    sizes={STORY_RAIL_PHOTO_SIZES}
     loading="lazy"
     class="absolute inset-0 -z-10 size-full object-cover"
   />
   <span aria-hidden="true" class="story-fade absolute inset-0 -z-10"></span>
-  <span class="type-h4 text-balance hyphens-auto">
+  <h3 class="type-h4 text-balance hyphens-auto [hyphenate-limit-chars:12_5_5]">
     {story.title}
     {story.isDutchOnly ? <DutchOnlyMark /> : null}
-  </span>
+  </h3>
 </a>
 
 <style>

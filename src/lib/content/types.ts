@@ -105,6 +105,8 @@ export type WeeklyActivity = {
   weekday: Weekday;
   startTime: string;
   endTime: string;
+  /** Where it happens; missing until AMIR names the place, and then shown as a placeholder. */
+  place?: string;
   tileColour: TileColour;
   isDutchOnly: boolean;
 };

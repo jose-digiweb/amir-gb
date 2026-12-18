@@ -32,6 +32,11 @@ function getFormError(error: ActionError): DonateError {
     return DONATE_ERROR.NOT_AN_AMOUNT;
   }
 
+  // No amount at all says so
+  if (fieldError === DONATE_ERROR.NO_AMOUNT) {
+    return DONATE_ERROR.NO_AMOUNT;
+  }
+
   // Any other input error is an amount too small to give
   return DONATE_ERROR.TOO_SMALL;
 }

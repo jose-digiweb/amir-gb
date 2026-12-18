@@ -77,6 +77,7 @@ export const FOOTER_NAV = [
   { label: "nav.events", route: ROUTE.EVENTS },
   { label: "nav.news", route: ROUTE.NEWS },
   { label: "nav.about", route: ROUTE.ABOUT },
+  { label: "nav.join", route: ROUTE.JOIN },
   { label: "nav.contact", route: ROUTE.CONTACT },
 ] as const;
 
@@ -102,6 +103,12 @@ export const CONTACT = {
   EMAIL: "amirgbnederland@gmail.com",
   EMAIL_HREF: "mailto:amirgbnederland@gmail.com",
 } as const;
+
+/**
+ * The {@link WHATSAPP_MESSAGE_PARAM} constant
+ * @description The WhatsApp link's query parameter that types a message for the visitor
+ */
+export const WHATSAPP_MESSAGE_PARAM = "text";
 
 /**
  * The {@link LEGAL} constant

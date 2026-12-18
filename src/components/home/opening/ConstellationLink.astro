@@ -1,0 +1,49 @@
+---
+// Dependencies
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getLocale, getTranslations } from "../../../i18n/helpers";
+import { TILE_COLOUR } from "../../../lib/content/constants";
+import { ROUTE } from "../../../site/constants";
+import { HELP_SERVICE_LABEL } from "../constants";
+
+// Components
+import HelpServiceIcon from "../../help/HelpServiceIcon.astro";
+
+// Types
+import type { ConstellationDisc } from "./types";
+
+/**
+ * The {@link Props} type
+ * @description The props of the ConstellationLink component, one help service as a labelled disc on tablet and desktop that opens its topic on Get help; a pointer shortcut, out of the tab order, as the help tiles right under the opening are the keyboard's way to the same six
+ */
+type Props = {
+  /** The disc's service, tint, place and size. */
+  disc: ConstellationDisc;
+};
+
+// Read the disc, name its service and link its topic in the page's language
+const { disc } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const label = t[HELP_SERVICE_LABEL[disc.service]];
+const href = `${getRelativeLocaleUrl(locale, ROUTE.GET_HELP)}#${disc.service}`;
+---
+
+<foreignObject x={disc.x} y={disc.y} width={disc.size} height={disc.size} overflow="visible">
+  <a
+    href={href}
+    tabindex="-1"
+    class:list={[
+      "flex size-full touch-manipulation flex-col items-center justify-center gap-1 rounded-full px-3 text-center text-text-heading shadow-md ring-5 ring-bg-alt transition-[translate,box-shadow] duration-fast ease-standard select-none hover:-translate-y-1 hover:shadow-lg",
+      {
+        "bg-tint-gold": disc.tint === TILE_COLOUR.GOLD,
+        "bg-tint-forest": disc.tint === TILE_COLOUR.FOREST,
+        "bg-tint-brick": disc.tint === TILE_COLOUR.BRICK,
+        "bg-tint-navy": disc.tint === TILE_COLOUR.NAVY,
+      },
+    ]}
+  >
+    <HelpServiceIcon service={disc.service} class="size-icon-md shrink-0" />
+    <span class="type-tag text-balance">{label}</span>
+  </a>
+</foreignObject>

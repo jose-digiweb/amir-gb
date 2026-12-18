@@ -2,14 +2,13 @@
 import { LANGUAGE_TAG } from "../../../i18n/constants";
 import { TILE_COLOUR } from "../../../lib/content/constants";
 import { HELP_SERVICE } from "../../../lib/help/constants";
-import { VALUE } from "../../../site/constants";
 
 // Types
 import type { ConstellationLayout } from "./types";
 
 /**
  * The {@link PHONE_CONSTELLATION} constant
- * @description The phone's crown from the Main board, cut below the header: the joined hands in their ring with the six help services round them
+ * @description The phone's crown from the Main board, cut below the header: the joined hands in their ring with the six help services round them as flat pattern
  */
 export const PHONE_CONSTELLATION = {
   frame: { width: 390, height: 380, cropX: 0, cropY: 64 },
@@ -28,18 +27,17 @@ export const PHONE_CONSTELLATION = {
     { service: HELP_SERVICE.HEALTH, tint: TILE_COLOUR.FOREST, x: 36, y: 258, size: 52 },
     { service: HELP_SERVICE.CULTURE, tint: TILE_COLOUR.GOLD, x: 36, y: 134, size: 52 },
   ],
-  pills: [],
   lozenges: [
     { x: 24, y: 94, size: 12, isRinged: true },
     { x: 354, y: 324, size: 12, isRinged: false },
     { x: 28, y: 332, size: 12, isRinged: false },
   ],
-  hasLabels: false,
+  isLinked: false,
 } as const satisfies ConstellationLayout;
 
 /**
  * The {@link TABLET_CONSTELLATION} constant
- * @description The tablet's constellation from the V1-Tablet board, in its 834 wide drawing
+ * @description The tablet's constellation from the V1-Tablet board, in its 834 wide drawing, its six help services as labelled links
  */
 export const TABLET_CONSTELLATION = {
   frame: { width: 834, height: 1112, cropX: 0, cropY: 0 },
@@ -59,28 +57,23 @@ export const TABLET_CONSTELLATION = {
   dots: { centreX: 578, centreY: 604, radius: 600, step: 40 },
   discs: [
     { service: HELP_SERVICE.DUTCH, tint: TILE_COLOUR.FOREST, x: 528, y: 392, size: 100 },
-    { service: HELP_SERVICE.CULTURE, tint: TILE_COLOUR.FOREST, x: 720, y: 503, size: 100 },
+    { service: HELP_SERVICE.CULTURE, tint: TILE_COLOUR.GOLD, x: 720, y: 503, size: 100 },
     { service: HELP_SERVICE.WORK, tint: TILE_COLOUR.BRICK, x: 720, y: 725, size: 100 },
     { service: HELP_SERVICE.KIDS, tint: TILE_COLOUR.NAVY, x: 528, y: 836, size: 100 },
-    { service: HELP_SERVICE.HEALTH, tint: TILE_COLOUR.GOLD, x: 336, y: 725, size: 100 },
+    { service: HELP_SERVICE.HEALTH, tint: TILE_COLOUR.FOREST, x: 336, y: 725, size: 100 },
     { service: HELP_SERVICE.LETTERS, tint: TILE_COLOUR.GOLD, x: 336, y: 503, size: 100 },
-  ],
-  pills: [
-    { value: VALUE.SOLIDARITY, x: 722, y: 452 },
-    { value: VALUE.UNITY, x: 578, y: 964 },
-    { value: VALUE.DIGNITY, x: 318, y: 664 },
   ],
   lozenges: [
     { x: 491, y: 227, size: 18, isRinged: true },
     { x: 796, y: 170, size: 20, isRinged: false },
     { x: 161, y: 891, size: 18, isRinged: true },
   ],
-  hasLabels: true,
+  isLinked: true,
 } as const satisfies ConstellationLayout;
 
 /**
  * The {@link DESKTOP_CONSTELLATION} constant
- * @description The desktop's constellation from the V1-Desktop board, cut to the part right of the words, which start at 560
+ * @description The desktop's constellation from the V1-Desktop board, cut to the part right of the words, which start at 560, its six help services as labelled links
  */
 export const DESKTOP_CONSTELLATION = {
   frame: { width: 1440, height: 920, cropX: 560, cropY: 0 },
@@ -101,15 +94,10 @@ export const DESKTOP_CONSTELLATION = {
   discs: [
     { service: HELP_SERVICE.LETTERS, tint: TILE_COLOUR.GOLD, x: 764, y: 194, size: 112 },
     { service: HELP_SERVICE.DUTCH, tint: TILE_COLOUR.FOREST, x: 1048, y: 153, size: 104 },
-    { service: HELP_SERVICE.CULTURE, tint: TILE_COLOUR.FOREST, x: 1313, y: 403, size: 104 },
+    { service: HELP_SERVICE.CULTURE, tint: TILE_COLOUR.GOLD, x: 1313, y: 403, size: 104 },
     { service: HELP_SERVICE.WORK, tint: TILE_COLOUR.BRICK, x: 1239, y: 594, size: 112 },
     { service: HELP_SERVICE.KIDS, tint: TILE_COLOUR.NAVY, x: 1033, y: 738, size: 104 },
-    { service: HELP_SERVICE.HEALTH, tint: TILE_COLOUR.GOLD, x: 738, y: 473, size: 104 },
-  ],
-  pills: [
-    { value: VALUE.SOLIDARITY, x: 995, y: 285 },
-    { value: VALUE.UNITY, x: 909, y: 601 },
-    { value: VALUE.DIGNITY, x: 1208, y: 340 },
+    { service: HELP_SERVICE.HEALTH, tint: TILE_COLOUR.FOREST, x: 738, y: 473, size: 104 },
   ],
   lozenges: [
     { x: 725, y: 389, size: 22, isRinged: false },
@@ -118,7 +106,7 @@ export const DESKTOP_CONSTELLATION = {
     { x: 599, y: 185, size: 22, isRinged: true },
     { x: 1171, y: 871, size: 18, isRinged: false },
   ],
-  hasLabels: true,
+  isLinked: true,
 } as const satisfies ConstellationLayout;
 
 /**
@@ -130,10 +118,11 @@ export const CONSTELLATION_PHOTO_SIZES =
 
 /**
  * The {@link OPENING_OPENER_LANGS} constant
- * @description The language of each welcome in the opening's label: Dutch, English and Kriolu
+ * @description The language of each welcome in the opening's label: Dutch, English, Kriolu and Portuguese
  */
 export const OPENING_OPENER_LANGS = [
   LANGUAGE_TAG.DUTCH,
   LANGUAGE_TAG.ENGLISH,
   LANGUAGE_TAG.KRIOL,
+  LANGUAGE_TAG.PORTUGUESE,
 ] as const;

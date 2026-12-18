@@ -1,8 +1,9 @@
 ---
 // Dependencies
-import { Repeat } from "@lucide/astro";
+import { MapPin, Repeat } from "@lucide/astro";
 import { getLocale, getTranslations } from "../../i18n/helpers";
 import { TILE_COLOUR } from "../../lib/content/constants";
+import { getWeeklyActivityAnchor, getWeeklyPlace } from "./helpers";
 
 // Components
 import DutchOnlyMark from "../site/DutchOnlyMark.astro";
@@ -12,21 +13,23 @@ import type { WeeklyActivity } from "../../lib/content/types";
 
 /**
  * The {@link Props} type
- * @description The props of the WeeklyActivityTile component, a weekly activity on the events page as a tinted tile with its day and times
+ * @description The props of the WeeklyActivityTile component, a weekly activity on the events page as a tinted tile with its day, times and place; its id lets the home page link to it
  */
 type Props = {
   /** The weekly activity. */
   activity: WeeklyActivity;
 };
 
-// Read the activity and write its day and times in the page's language
+// Read the activity and write its day, times and place in the page's language
 const { activity } = Astro.props;
 const t = getTranslations(getLocale(Astro.currentLocale));
 const day = t[`weekly.${activity.weekday}`];
 const times = `${activity.startTime} ${t["weekly.until"]} ${activity.endTime}`;
+const place = getWeeklyPlace(activity, t);
 ---
 
 <li
+  id={getWeeklyActivityAnchor(activity)}
   class:list={[
     "flex min-h-40 flex-col justify-between gap-3 rounded-lg p-4 text-text-heading tablet:p-5 desktop:min-h-42",
     {
@@ -49,6 +52,10 @@ const times = `${activity.startTime} ${t["weekly.until"]} ${activity.endTime}`;
       {day}
       <br />
       {times}
+    </span>
+    <span class="flex items-start gap-1.5 type-small font-semibold opacity-85">
+      <MapPin class="mt-0.5 size-icon-sm shrink-0" />
+      {place}
     </span>
   </span>
 </li>

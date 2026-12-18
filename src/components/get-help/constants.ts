@@ -30,7 +30,7 @@ export const HELP_AREAS = [
   {
     service: HELP_SERVICE.WORK,
     tint: TILE_COLOUR.BRICK,
-    title: "getHelp.work",
+    title: "help.work",
     points: ["getHelp.workDesk", "getHelp.workWorkshops", "getHelp.workCourses"],
   },
   {
@@ -82,12 +82,6 @@ export const GET_HELP_PLACEHOLDER = {
   TOPIC: "{topic}",
   PHONE: "{phone}",
 } as const;
-
-/**
- * The {@link ASK_MESSAGE_PARAM} constant
- * @description The WhatsApp link's query parameter that types a message for the visitor
- */
-export const ASK_MESSAGE_PARAM = "text";
 
 /**
  * The {@link HELP_AREA_ITEM} constant

@@ -1,7 +1,3 @@
-// Dependencies
-import { VALUE } from "../../../site/constants";
-import { CHIP_SIZE } from "../../opening/constants";
-
 // Types
 import type { SupportCrownLayout, SupportHandsLayout } from "./types";
 
@@ -18,8 +14,6 @@ export const DESKTOP_SUPPORT_HANDS = {
     path: "M606 360 C626 270 660 210 750 210",
     stitch: { width: 2.5, dash: "8 7" },
   },
-  chip: { value: VALUE.SOLIDARITY, x: 300, y: 710 },
-  chipSize: CHIP_SIZE.REGULAR,
   sparkles: [
     { x: 630, y: 110, size: 20, isRinged: true },
     { x: 1231, y: 711, size: 18, isRinged: false },
@@ -40,8 +34,6 @@ export const TABLET_SUPPORT_HANDS = {
     path: "M342 404 C362 344 342 310 392 300",
     stitch: { width: 2.5, dash: "8 7" },
   },
-  chip: { value: VALUE.SOLIDARITY, x: 130, y: 654 },
-  chipSize: CHIP_SIZE.SMALL,
   sparkles: [
     { x: 371, y: 31, size: 18, isRinged: true },
     { x: 722, y: 632, size: 16, isRinged: false },
@@ -50,13 +42,12 @@ export const TABLET_SUPPORT_HANDS = {
 
 /**
  * The {@link PHONE_SUPPORT_CROWN} constant
- * @description The phone drawing from the Main board, in the widget's units (its top-left corner is 0 0), so the ring always crowns the card however long the words above it run; the chip and the bead sit lower than on the board, clear of the words
+ * @description The phone drawing from the Main board, in the widget's units (its top-left corner is 0 0), so the ring always crowns the card however long the words above it run; the bead sits lower than on the board, clear of the words
  */
 export const PHONE_SUPPORT_CROWN = {
   frame: { width: 334, height: 250, cropX: 0, cropY: -130 },
   dots: { centreX: 167, centreY: 132, radius: 280, step: 28 },
   ring: { centreX: 167, centreY: 92, radius: 156, count: 26, size: 14 },
-  chip: { value: VALUE.SOLIDARITY, x: 81, y: -38 },
   sparkles: [{ x: 316, y: -34, size: 16, isRinged: true }],
 } as const satisfies SupportCrownLayout;
 

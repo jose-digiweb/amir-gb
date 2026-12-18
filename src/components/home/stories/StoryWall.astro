@@ -20,13 +20,17 @@ type Props = {
 // Place every story on the wall for each screen size
 const { stories } = Astro.props;
 const plan = planStoryWall(stories.length);
-const tiles = stories.map((story, index) => ({ story, style: plan.tiles[index] }));
+const tiles = stories.map((story, index) => ({
+  story,
+  style: plan.tiles[index],
+  sizes: plan.sizes[index],
+}));
 ---
 
 <ul class="story-wall gap-3 desktop:gap-6" style={plan.grid}>
   {tiles.map((tile) => (
     <li class="story-wall-tile" style={tile.style}>
-      <StoryTile story={tile.story} class="size-full" />
+      <StoryTile story={tile.story} sizes={tile.sizes} class="size-full" />
     </li>
   ))}
 </ul>

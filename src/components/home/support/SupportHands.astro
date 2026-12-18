@@ -1,13 +1,8 @@
 ---
-// Dependencies
-import { getLocale, getTranslations } from "../../../i18n/helpers";
-import { VALUE_LABEL } from "../../../site/constants";
-
 // Components
 import BeadRing from "../../opening/BeadRing.astro";
 import OpeningDrawing from "../../opening/OpeningDrawing.astro";
 import Sparkles from "../../opening/Sparkles.astro";
-import StarChip from "../../opening/StarChip.astro";
 import StitchedThread from "../../opening/StitchedThread.astro";
 import SupportPhoto from "./SupportPhoto.astro";
 
@@ -27,10 +22,8 @@ type Props = {
   class?: string;
 };
 
-// Read the drawing and name its value chip in the page's language
+// Read the drawing
 const { layout, id, class: className } = Astro.props;
-const t = getTranslations(getLocale(Astro.currentLocale));
-const chipLabel = t[VALUE_LABEL[layout.chip.value]];
 const threadId = `${id}-thread`;
 ---
 
@@ -44,6 +37,5 @@ const threadId = `${id}-thread`;
   />
   <BeadRing ring={layout.ring} />
   <SupportPhoto disc={layout.photo} />
-  <StarChip x={layout.chip.x} y={layout.chip.y} label={chipLabel} size={layout.chipSize} />
   <Sparkles sparkles={layout.sparkles} />
 </OpeningDrawing>

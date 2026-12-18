@@ -25,7 +25,7 @@ const t = getTranslations(getLocale(Astro.currentLocale));
   <fieldset class="m-0 min-w-0 border-0 p-0">
     <legend class="mb-3 type-label text-text-muted">{t["appearance.heading"]}</legend>
     <div class="grid grid-cols-3 rounded-pill bg-surface-sunken p-1">
-      <ThemeToggleOption value={THEME.AUTO} label={t["appearance.automatic"]} checked>
+      <ThemeToggleOption value={THEME.AUTO} label={t["appearance.auto"]} checked>
         <SunMoon />
       </ThemeToggleOption>
       <ThemeToggleOption value={THEME.LIGHT} label={t["appearance.light"]}>

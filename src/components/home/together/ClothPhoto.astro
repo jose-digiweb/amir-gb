@@ -33,8 +33,8 @@ const { src, alt, id, class: className, focus } = Astro.props;
   <Picture
     src={src}
     alt={alt}
-    widths={[186, 372]}
-    sizes="186px"
+    widths={[280, 560, 730, 860, 1460, 1600]}
+    sizes="(min-width: 1180px) 860px, (min-width: 700px) 730px, 280px"
     class:list={["size-full rounded-t-lg object-cover", focus]}
   />
   <ClothFringe id={id} />

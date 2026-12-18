@@ -24,6 +24,14 @@ describe("planStoryWall", () => {
   it("fills the four column wall with seven stories", () => {
     expect(planStoryWall(7).grid).toContain("--columns-lg: 4");
   });
+
+  it("gives a tall tile a photo wide enough to cover its height", () => {
+    expect(planStoryWall(7).sizes[4]).toMatch(/^\(min-width: 1180px\) 71vw, /);
+  });
+
+  it("asks for no photo where a wall hides the tile", () => {
+    expect(planStoryWall(6).sizes[4]).toMatch(/, 0vw$/);
+  });
 });
 
 describe("getStoryLabel", () => {

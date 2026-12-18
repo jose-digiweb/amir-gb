@@ -174,13 +174,14 @@ export async function getWeeklyActivities(locale: Locale): Promise<ContentRead<W
     status: CONTENT_STATUS.PUBLISHED,
   });
 
-  // Shape each activity for its tile, with its times as HH:MM, and order them through the week
+  // Shape each activity for its tile, with its times as HH:MM and its place when it has one, and order them through the week
   const activities = items.map(({ entry, isDutchOnly }) => ({
     id: entry.data.id,
     name: entry.data.name,
     weekday: entry.data.weekday,
     startTime: toClockTime(entry.data.start_time),
     endTime: toClockTime(entry.data.end_time),
+    place: entry.data.place?.trim() || undefined,
     isDutchOnly,
   }));
   activities.sort(compareWeekly);

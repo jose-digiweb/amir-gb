@@ -1,9 +1,11 @@
 ---
 // Dependencies
+import { MessageCircle } from "@lucide/astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLocale, getTranslations } from "../../i18n/helpers";
-import { ROUTE } from "../../site/constants";
-import { BUTTON_SIZE } from "../ui/constants";
+import { PREFETCH_ON_HOVER, ROUTE } from "../../site/constants";
+import { getWhatsAppHref } from "../../site/helpers";
+import { BUTTON_SIZE, BUTTON_TONE } from "../ui/constants";
 
 // Components
 import ThemeList from "../theme/ThemeList.astro";
@@ -15,18 +17,19 @@ import SiteMenu from "./SiteMenu.astro";
 
 /**
  * The {@link Props} type
- * @description The props of the SiteHeader component: a blurred bar on phone and tablet, a paper sheet that lifts into an island on desktop
+ * @description The props of the SiteHeader component: a blurred bar on phone and tablet, a paper sheet that lifts into an island on desktop; the language switch at every size, and from tablet up Donate as a quiet link beside WhatsApp us, so a person is one tap away on every page
  */
 type Props = Record<string, never>;
 
-// Link Donate in the page's language
+// Link Donate in the page's language, and WhatsApp with the greeting typed
 const locale = getLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 const donateHref = getRelativeLocaleUrl(locale, ROUTE.DONATE);
+const whatsappHref = getWhatsAppHref(t["contact.whatsappGreeting"]);
 ---
 
 <header class="sticky top-0 z-header pt-[env(safe-area-inset-top)] desktop:box-content desktop:h-20">
-  <div class="site-header-bar flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/72 pr-2 pl-margin backdrop-blur-lg backdrop-saturate-150 transition-[background-color,border-color] duration-base ease-standard [view-transition-name:site-header] tablet:pr-6 tablet:pl-margin-md desktop:absolute desktop:inset-x-0 desktop:h-20 desktop:gap-6 desktop:rounded-b-xl desktop:border-b-0 desktop:bg-bg desktop:px-margin-lg desktop:backdrop-blur-none">
+  <div class="site-header-bar flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/72 pr-2 pl-margin backdrop-blur-lg backdrop-saturate-150 transition-[background-color,border-color] duration-base ease-standard [view-transition-name:site-header] tablet:pr-6 tablet:pl-margin-md desktop:absolute desktop:inset-x-0 desktop:h-20 desktop:gap-4 desktop:rounded-b-xl desktop:border-b-0 desktop:bg-bg desktop:px-margin-lg desktop:backdrop-blur-none">
     <SiteLogo />
     <div class="hidden desktop:block">
       <HeaderNav />
@@ -35,12 +38,25 @@ const donateHref = getRelativeLocaleUrl(locale, ROUTE.DONATE);
       <div class="hidden desktop:block">
         <ThemeList />
       </div>
-      <div class="hidden tablet:block">
-        <LanguageList />
+      <LanguageList />
+      <div class="hidden items-center gap-1 tablet:flex">
+        <a
+          href={donateHref}
+          data-astro-prefetch={PREFETCH_ON_HOVER}
+          class="flex min-h-tap touch-manipulation items-center rounded-pill px-3 type-button-sm text-text-heading transition-colors duration-fast select-none hover:bg-hover-quiet active:bg-pressed-quiet"
+        >
+          {t["nav.donate"]}
+        </a>
+        <Button
+          href={whatsappHref}
+          tone={BUTTON_TONE.OUTLINE}
+          size={BUTTON_SIZE.COMPACT}
+          class="desktop:[&_svg]:hidden"
+        >
+          <MessageCircle />
+          {t["contact.whatsappShort"]}
+        </Button>
       </div>
-      <Button href={donateHref} size={BUTTON_SIZE.COMPACT} class="px-4 tablet:px-6">
-        {t["nav.donate"]}
-      </Button>
       <SiteMenu />
     </div>
   </div>

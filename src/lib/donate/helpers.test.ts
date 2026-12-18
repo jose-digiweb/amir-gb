@@ -53,8 +53,8 @@ describe("checkAmount", () => {
     expect(checkAmount(1_000_000)).toBeUndefined();
   });
 
-  it("refuses no amount and amounts under €1", () => {
-    expect(checkAmount(null)).toBe(DONATE_ERROR.TOO_SMALL);
+  it("asks for an amount when there is none, and refuses amounts under €1", () => {
+    expect(checkAmount(null)).toBe(DONATE_ERROR.NO_AMOUNT);
     expect(checkAmount(99)).toBe(DONATE_ERROR.TOO_SMALL);
   });
 
@@ -272,7 +272,7 @@ describe("getAmountError", () => {
 
   it("checks the preset when nothing is typed", () => {
     expect(getAmountError("25", "")).toBeUndefined();
-    expect(getAmountError(null, "")).toBe(DONATE_ERROR.TOO_SMALL);
+    expect(getAmountError(null, "")).toBe(DONATE_ERROR.NO_AMOUNT);
   });
 });
 

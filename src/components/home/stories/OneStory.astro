@@ -2,6 +2,7 @@
 // Dependencies
 import { ArrowRight } from "@lucide/astro";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
+import { STORY_TILE_PHOTO_SIZES } from "./constants";
 
 // Components
 import DutchOnlyMark from "../../site/DutchOnlyMark.astro";
@@ -25,7 +26,7 @@ const t = getTranslations(getLocale(Astro.currentLocale));
 ---
 
 <div class="grid gap-4 tablet:grid-cols-2 tablet:items-center tablet:gap-8 desktop:gap-12">
-  <StoryTile story={story} class="h-75 tablet:h-90 desktop:h-105" />
+  <StoryTile story={story} sizes={STORY_TILE_PHOTO_SIZES} class="h-75 tablet:h-90 desktop:h-105" />
   <div class="flex flex-col items-start gap-2">
     <p class="type-label text-text-muted">{t["stories.label"]}</p>
     <h3 class="type-h3 text-balance text-text-heading desktop:type-h2">

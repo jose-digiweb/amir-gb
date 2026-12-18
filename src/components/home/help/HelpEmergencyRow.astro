@@ -1,0 +1,30 @@
+---
+// Dependencies
+import { LifeBuoy, Phone } from "@lucide/astro";
+import { getLocale, getTranslations } from "../../../i18n/helpers";
+import { CONTACT } from "../../../site/constants";
+
+/**
+ * The {@link Props} type
+ * @description The props of the HelpEmergencyRow component, the calm row under the help tiles for a death in the family, serious illness or eviction, which calls AMIR-GB
+ */
+type Props = Record<string, never>;
+
+// Read the row's copy in the page's language
+const t = getTranslations(getLocale(Astro.currentLocale));
+---
+
+<a
+  href={CONTACT.PHONE_HREF}
+  class="flex touch-manipulation items-center gap-4 rounded-lg bg-tint-brick px-4 py-3 text-text-heading transition-[scale] duration-fast ease-standard select-none active:scale-98"
+>
+  <span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-danger">
+    <LifeBuoy class="size-icon-md" />
+  </span>
+  <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <span class="type-button text-balance">{t["help.emergencyTitle"]}</span>
+    <span class="type-body-sm text-pretty text-text">{t["help.emergencyText"]}</span>
+    <span class="type-body-sm font-semibold whitespace-nowrap tabular-nums">{CONTACT.PHONE}</span>
+  </span>
+  <Phone class="size-icon-md shrink-0" />
+</a>

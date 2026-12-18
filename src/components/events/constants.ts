@@ -165,3 +165,9 @@ export const EVENTS_PLACEHOLDER = {
   DATE: "{date}",
   TITLE: "{title}",
 } as const;
+
+/**
+ * The {@link WEEKLY_ACTIVITY_ANCHOR} constant
+ * @description The start of a weekly activity's id on the events page, which the home page's weekly cards link to
+ */
+export const WEEKLY_ACTIVITY_ANCHOR = "activity-";

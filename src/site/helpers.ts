@@ -2,7 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { LANGUAGES, LOCALES } from "../i18n/constants";
 import { getPagePath, getTranslations } from "../i18n/helpers";
-import { ROUTE, VALUE_LABEL } from "./constants";
+import { CONTACT, ROUTE, VALUE_LABEL, WHATSAPP_MESSAGE_PARAM } from "./constants";
 
 // Types
 import type { Locale, Translations } from "../i18n/types";
@@ -99,4 +99,14 @@ export function getValueChips(chips: readonly ValueChip[], t: Translations): Lab
     x: chip.x,
     y: chip.y,
   }));
+}
+
+/**
+ * The {@link getWhatsAppHref} helper
+ * @description A WhatsApp link to AMIR-GB with a message already typed, so the chat never opens empty
+ * @param {string} message - The message the visitor starts with
+ * @returns {string} The link
+ */
+export function getWhatsAppHref(message: string): string {
+  return `${CONTACT.WHATSAPP_HREF}?${WHATSAPP_MESSAGE_PARAM}=${encodeURIComponent(message)}`;
 }

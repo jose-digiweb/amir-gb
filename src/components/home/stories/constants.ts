@@ -69,3 +69,27 @@ export const STORY_ROW_MIN = 3;
  * @description What sits between STORY and its date in a story's label
  */
 export const STORY_LABEL_SEPARATOR = " · ";
+
+/**
+ * The {@link STORY_PHOTO_RATIO} constant
+ * @description The width over height a story photo is assumed to have, a landscape camera photo, when its frame asks how wide to draw it
+ */
+export const STORY_PHOTO_RATIO = 1.5;
+
+/**
+ * The {@link STORY_SIZES_MEDIA} constant
+ * @description The media conditions of a photo wall tile's sizes, per screen size from phone to desktop
+ */
+export const STORY_SIZES_MEDIA = ["", "(min-width: 700px) ", "(min-width: 1180px) "] as const;
+
+/**
+ * The {@link STORY_RAIL_PHOTO_SIZES} constant
+ * @description How wide a phone story card's photo is drawn: the card is 248 high, so a landscape photo covers it at 372
+ */
+export const STORY_RAIL_PHOTO_SIZES = "372px";
+
+/**
+ * The {@link STORY_TILE_PHOTO_SIZES} constant
+ * @description How wide a lone or paired story tile's photo is drawn: the tile is 360 high, 420 on desktop, so a landscape photo covers it at 540 and 630, or the column's width when that is wider
+ */
+export const STORY_TILE_PHOTO_SIZES = "(min-width: 1180px) max(630px, 50vw), max(540px, 50vw)";

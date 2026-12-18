@@ -56,7 +56,7 @@ const now = new Date();
 <section
   id="events"
   aria-labelledby="events-title"
-  class="relative isolate z-20 -mt-8 overflow-x-clip rounded-xl bg-surface-brand pt-10 pb-20 text-on-brand [--focus:var(--focus-on-brand)] tablet:-mt-10 tablet:pt-15 tablet:pb-36 desktop:-mt-14 desktop:px-margin-lg desktop:pt-22 desktop:pb-48"
+  class="relative isolate z-20 -mt-8 overflow-x-clip rounded-xl bg-surface-brand pt-10 pb-20 text-on-brand [--focus:var(--focus-on-brand)] tablet:-mt-10 tablet:pt-15 tablet:pb-36 desktop:-mt-14 desktop:px-margin-lg desktop:pt-22 desktop:pb-28"
 >
   <WovenShade tone={WOVEN_SHADE_TONE.ON_BRAND} />
   <div class="flex items-end justify-between gap-4 px-margin pb-6 tablet:px-margin-md tablet:pb-7 desktop:px-0 desktop:pb-10">
@@ -142,7 +142,7 @@ const now = new Date();
         : null}
       {plan.weekly.map((activity) => (
         <li>
-          <WeeklyTile activity={activity} href={eventsHref} />
+          <WeeklyTile activity={activity} href={eventsHref} now={now} />
         </li>
       ))}
     </ul>

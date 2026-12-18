@@ -108,6 +108,9 @@ const presets = DONATION.AMOUNTS.map((amount) => ({
         :aria-describedby="amountError ? DONATE_FORM_ID.ERROR : undefined"
         class="h-full min-w-0 flex-1 bg-transparent type-body text-text outline-none placeholder:text-text-muted"
       />
+      <span v-if="other" aria-hidden="true" class="shrink-0 type-small text-text-muted">
+        {{ props.copy.other }}
+      </span>
     </label>
     <p
       v-if="amountError"

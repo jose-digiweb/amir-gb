@@ -3,6 +3,7 @@
 import { MessageCircle, Phone } from "@lucide/astro";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
 import { CONTACT } from "../../../site/constants";
+import { getWhatsAppHref } from "../../../site/helpers";
 import { BUTTON_SIZE, ICON_BUTTON_TONE } from "../../ui/constants";
 
 // Components
@@ -15,8 +16,9 @@ import IconButton from "../../ui/IconButton.astro";
  */
 type Props = Record<string, never>;
 
-// Read the dock's copy in the page's language
+// Read the dock's copy in the page's language, and open WhatsApp with a greeting
 const t = getTranslations(getLocale(Astro.currentLocale));
+const whatsappHref = getWhatsAppHref(t["contact.whatsappGreeting"]);
 ---
 
 <div
@@ -26,7 +28,7 @@ const t = getTranslations(getLocale(Astro.currentLocale));
   class="home-dock fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/72 px-4 pt-3 backdrop-blur-lg backdrop-saturate-150 tablet:hidden"
 >
   <div class="flex gap-3">
-    <Button href={CONTACT.WHATSAPP_HREF} size={BUTTON_SIZE.COMPACT} class="flex-1">
+    <Button href={whatsappHref} size={BUTTON_SIZE.COMPACT} class="flex-1">
       <MessageCircle />
       {t["contact.whatsapp"]}
     </Button>
@@ -46,6 +48,15 @@ const t = getTranslations(getLocale(Astro.currentLocale));
 
 <style>
   @reference "../../../styles/global.css";
+
+  /* On phone, a focused control stops above the dock instead of under it */
+  :global(html:has([data-home-dock])) {
+    @variant max-tablet {
+      scroll-padding-bottom: calc(
+        var(--space-3) * 2 + var(--control-height) + env(safe-area-inset-bottom, 0px)
+      );
+    }
+  }
 
   .home-dock {
     padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));

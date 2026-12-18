@@ -4,7 +4,7 @@ import { Repeat } from "@lucide/astro";
 import { INTL_LOCALE } from "../../../i18n/constants";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
 import { TILE_COLOUR } from "../../../lib/content/constants";
-import { getWeeklyNextTexts } from "../helpers";
+import { getWeeklyActivityAnchor, getWeeklyNextTexts } from "../helpers";
 
 // Components
 import DutchOnlyMark from "../../site/DutchOnlyMark.astro";
@@ -14,7 +14,7 @@ import type { WeeklyActivity } from "../../../lib/content/types";
 
 /**
  * The {@link Props} type
- * @description The props of the WeeklyNextRow component, one weekly activity as a wide tinted row with its day, its times and its next date
+ * @description The props of the WeeklyNextRow component, one weekly activity as a wide tinted row with its day, its times and its next date; its id lets the home page link to it
  */
 type Props = {
   /** The weekly activity. */
@@ -33,6 +33,7 @@ const next = getWeeklyNextTexts(activity, now, INTL_LOCALE[locale], t);
 ---
 
 <li
+  id={getWeeklyActivityAnchor(activity)}
   class:list={[
     "flex items-center gap-4 rounded-lg p-5 text-text-heading tablet:gap-5 tablet:p-6 desktop:gap-6 desktop:px-8 desktop:py-7",
     {

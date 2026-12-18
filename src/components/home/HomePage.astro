@@ -12,6 +12,7 @@ import OpeningSection from "./opening/OpeningSection.astro";
 import LifeSection from "./stories/LifeSection.astro";
 import SupportSection from "./support/SupportSection.astro";
 import TogetherSection from "./together/TogetherSection.astro";
+import HowWeWorkSection from "./trust/HowWeWorkSection.astro";
 import WovenDefs from "../ui/WovenDefs.astro";
 
 // Types
@@ -45,6 +46,7 @@ const hasStories = content.stories.length > 0;
   <TogetherSection />
   <WhatsOnSection events={content.events} activities={content.activities} />
   {hasStories ? <LifeSection stories={content.stories} /> : null}
+  <HowWeWorkSection />
   <SupportSection support={support} />
   <HomeDock />
 </SiteLayout>

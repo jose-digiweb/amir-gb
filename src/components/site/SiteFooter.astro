@@ -56,10 +56,16 @@ const bridgeStyle = `background-image: url(${bridgeLine.src})`;
       </div>
       <div class="flex flex-col gap-1 type-body-sm text-on-brand-muted">
         <p class="flex flex-wrap gap-x-4">
-          <a href={CONTACT.PHONE_HREF} class="font-semibold text-on-brand">
+          <a
+            href={CONTACT.PHONE_HREF}
+            class="inline-flex min-h-tap items-center font-semibold text-on-brand"
+          >
             {CONTACT.PHONE}
           </a>
-          <a href={CONTACT.EMAIL_HREF} class="font-semibold text-on-brand">
+          <a
+            href={CONTACT.EMAIL_HREF}
+            class="inline-flex min-h-tap items-center font-semibold text-on-brand"
+          >
             {CONTACT.EMAIL}
           </a>
         </p>

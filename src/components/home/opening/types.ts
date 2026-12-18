@@ -2,7 +2,6 @@
 import type { TileColour } from "../../../lib/content/types";
 import type { HelpService } from "../../../lib/help/types";
 import type { RingSpec } from "../../../lib/woven/types";
-import type { ValueChip } from "../../../site/types";
 import type { Disc, DotField, DrawingFrame, Sparkle, Stitch } from "../../opening/types";
 
 /**
@@ -19,7 +18,7 @@ export type ConstellationDisc = {
 
 /**
  * The {@link ConstellationLayout} type
- * @description One screen size's woven constellation: the joined hands in a ring of beads, the services and values round it
+ * @description One screen size's woven constellation: the joined hands in a ring of beads with the six help services round it, as links where they carry their names or as flat pattern
  */
 export type ConstellationLayout = {
   frame: DrawingFrame;
@@ -28,7 +27,6 @@ export type ConstellationLayout = {
   threads: { paths: readonly string[]; stitch: Stitch };
   dots: DotField;
   discs: ConstellationDisc[];
-  pills: ValueChip[];
   lozenges: Sparkle[];
-  hasLabels: boolean;
+  isLinked: boolean;
 };

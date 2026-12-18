@@ -80,8 +80,13 @@ export function parseAmount(text: string): number | null {
  * @returns {AmountError | undefined} The amount's error, or nothing when it can be given
  */
 export function checkAmount(cents: number | null): AmountError | undefined {
-  // No amount, or one under the smallest gift
-  if (cents === null || cents < DONATION.MIN_CENTS) {
+  // No amount at all
+  if (cents === null) {
+    return DONATE_ERROR.NO_AMOUNT;
+  }
+
+  // An amount under the smallest gift
+  if (cents < DONATION.MIN_CENTS) {
     return DONATE_ERROR.TOO_SMALL;
   }
 
@@ -352,6 +357,7 @@ export function getDonateFormCopy(t: Translations): DonateFormCopy {
     taking: t["donate.taking"],
     secure: t["donate.secure"],
     secureMonthly: t["donate.secureMonthly"],
+    noAmount: t["donate.noAmount"],
     tooSmall: t["donate.tooSmall"],
     notAnAmount: t["donate.notAnAmount"],
     tooLarge: t["donate.tooLarge"],
