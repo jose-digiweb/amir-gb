@@ -159,10 +159,10 @@ export const DONATE_PAGE_CACHE = {
 
 /**
  * The {@link BANK_TRANSFER} constant
- * @description AMIR-GB's Rabobank account for gifts by bank transfer; a placeholder in the real number's shape until AMIR sends it
+ * @description AMIR-GB's Rabobank account for gifts by bank transfer
  */
 export const BANK_TRANSFER = {
-  IBAN: "NL00 RABO 0000 0000 00",
+  IBAN: "NL22 RABO 0178 8523 33",
 } as const;
 
 /**
