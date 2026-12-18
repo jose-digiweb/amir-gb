@@ -328,6 +328,8 @@ export const pt: Translations = {
   "about.taxText":
     "Uma associação (vereniging) de direito neerlandês, registada na KvK com o número {kvk}, RSIN {rsin}. Para efeitos fiscais somos uma SBBI. Não somos uma ANBI: pensamos candidatar-nos, por isso, por agora, os donativos não são dedutíveis nos impostos.",
   "footer.privacy": "Privacidade",
+  "footer.credit": "Website por {name}",
+  "footer.newTab": " (abre num novo separador)",
   "contactPage.title": "Contactar a AMIR-GB",
   "contactPage.description":
     "Fale com a AMIR-GB em neerlandês, inglês, kriolu ou português: WhatsApp, telefone, e-mail ou uma mensagem.",

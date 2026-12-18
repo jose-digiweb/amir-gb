@@ -2,7 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { LANGUAGES, LOCALES } from "../i18n/constants";
 import { getPagePath, getTranslations } from "../i18n/helpers";
-import { CONTACT, ROUTE, VALUE_LABEL, WHATSAPP_MESSAGE_PARAM } from "./constants";
+import { CONTACT, CREATOR, ROUTE, VALUE_LABEL, WHATSAPP_MESSAGE_PARAM } from "./constants";
 
 // Types
 import type { Locale, Translations } from "../i18n/types";
@@ -109,4 +109,14 @@ export function getValueChips(chips: readonly ValueChip[], t: Translations): Lab
  */
 export function getWhatsAppHref(message: string): string {
   return `${CONTACT.WHATSAPP_HREF}?${WHATSAPP_MESSAGE_PARAM}=${encodeURIComponent(message)}`;
+}
+
+/**
+ * The {@link fillCreditLine} helper
+ * @description Puts the maker's name into the footer's credit line
+ * @param {string} template - The credit line with its placeholder
+ * @returns {string} The line with the name
+ */
+export function fillCreditLine(template: string): string {
+  return template.replace(CREATOR.PLACEHOLDER, CREATOR.NAME);
 }

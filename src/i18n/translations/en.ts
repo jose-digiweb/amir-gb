@@ -323,6 +323,8 @@ export const en = {
   "about.taxText":
     "An association (vereniging) under Dutch law, registered with the KvK under {kvk}, RSIN {rsin}. For tax we are an SBBI. We are not an ANBI: we plan to apply, so for now gifts to us are not tax-deductible.",
   "footer.privacy": "Privacy",
+  "footer.credit": "Website by {name}",
+  "footer.newTab": " (opens in a new tab)",
   "contactPage.title": "Contact AMIR-GB",
   "contactPage.description":
     "Reach AMIR-GB in Dutch, English, Kriolu or Portuguese: WhatsApp, call, email or send a message.",
