@@ -65,7 +65,12 @@ export function useDonateForm({ locale, copy, initialError, initialChoice }: Don
       return copy.notAnAmount;
     }
 
-    // Under the smallest gift, or no amount
+    // No amount chosen or typed
+    if (error.value === DONATE_ERROR.NO_AMOUNT) {
+      return copy.noAmount;
+    }
+
+    // Under the smallest gift
     if (error.value === DONATE_ERROR.TOO_SMALL) {
       return copy.tooSmall;
     }

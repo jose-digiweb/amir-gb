@@ -4,6 +4,7 @@ import {
   CONTACT_ERROR,
   CONTACT_PLACEHOLDER,
   CONTACT_LIMIT,
+  OPEN_NOW_LINE,
   OPENING_HOURS,
   OPENING_STATUS,
   OPENING_TIME_ZONE,
@@ -221,9 +222,27 @@ export function enableOpeningStatus(): void {
 }
 
 /**
+ * The {@link enableOpenNowLine} helper
+ * @description Shows whether AMIR-GB answers now on a one-line status, with when that changes, in the visitor's own time
+ * @returns {void}
+ */
+export function enableOpenNowLine(): void {
+  const root = document.querySelector<HTMLElement>(OPEN_NOW_LINE.ROOT);
+  const change = root?.querySelector<HTMLElement>(OPEN_NOW_LINE.CHANGE);
+  if (!root || !change) {
+    return;
+  }
+
+  // Mark open or closed, which shows the line and its dot, and say when it changes
+  const status = getOpeningStatus(new Date());
+  root.dataset[OPENING_STATUS.STATE] = status.isOpen ? OPENING_STATUS.OPEN : OPENING_STATUS.CLOSED;
+  change.textContent = describeChange(root, status);
+}
+
+/**
  * The {@link describeChange} helper
  * @description The sentence that says when AMIR-GB closes or next opens, in the page's language
- * @param {HTMLElement} root - The opening hours card, which carries the copy
+ * @param {HTMLElement} root - The opening hours card or the open now line, which carries the copy
  * @param {OpeningStatus} status - The status now
  * @returns {string} The sentence, such as "Closes at 20:00" or "Opens Monday at 08:00"
  */

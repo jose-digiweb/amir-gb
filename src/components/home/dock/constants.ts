@@ -1,10 +1,11 @@
 /**
  * The {@link HOME_DOCK} constant
- * @description How the phone's dock finds itself, the first screen and the footer's own WhatsApp and Call, and the attribute that shows it
+ * @description How the phone's dock finds itself, the first screen, the donation form and the footer's own WhatsApp and Call, and the attribute that shows it
  */
 export const HOME_DOCK = {
   SELECTOR: "[data-home-dock]",
   OPENING_SELECTOR: "[data-home-opening]",
+  SUPPORT_SELECTOR: "#support",
   FOOTER_SELECTOR: "[data-footer-talk]",
   SHOWN_ATTRIBUTE: "data-shown",
   FOCUS_IN: "focusin",

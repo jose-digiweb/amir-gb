@@ -1,6 +1,8 @@
 ---
 // Dependencies
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
+import { ROUTE } from "../../../site/constants";
 import { DESKTOP_SUPPORT_HANDS, PHONE_SUPPORT_CROWN, TABLET_SUPPORT_HANDS } from "./constants";
 
 // Components
@@ -23,9 +25,11 @@ type Props = {
   support: SupportState;
 };
 
-// Read the state and the copy
+// Read the state and the copy, and link the Donate page in the page's language
 const { support } = Astro.props;
-const t = getTranslations(getLocale(Astro.currentLocale));
+const locale = getLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const donateHref = getRelativeLocaleUrl(locale, ROUTE.DONATE);
 ---
 
 <section
@@ -35,7 +39,7 @@ const t = getTranslations(getLocale(Astro.currentLocale));
   class="support relative isolate z-20 mx-3 overflow-hidden rounded-xl bg-bg-alt text-text tablet:z-10 tablet:mx-6 desktop:mx-margin-lg"
 >
   <WovenShade />
-  <div class="support-group mx-auto flex flex-col px-4 pt-9 pb-32 tablet:grid tablet:max-w-196.5 tablet:items-start tablet:gap-x-4 tablet:px-margin-md tablet:pt-13 tablet:pb-10 desktop:max-w-324 desktop:gap-x-24 desktop:px-margin-lg desktop:pt-26">
+  <div class="support-group mx-auto flex flex-col px-4 pt-9 pb-16 tablet:grid tablet:max-w-196.5 tablet:items-start tablet:gap-x-4 tablet:px-margin-md tablet:pt-13 tablet:pb-10 desktop:max-w-324 desktop:gap-x-24 desktop:px-margin-lg desktop:pt-26">
     <div class="relative flex min-w-0 flex-col px-2 tablet:col-start-1 tablet:row-start-1 tablet:px-0 desktop:max-w-130">
       <OpenerDots id="opener-dots-support" />
       <Opener label={t["support.opener"]} />
@@ -67,25 +71,18 @@ const t = getTranslations(getLocale(Astro.currentLocale));
         class="absolute -top-32.5 left-1/2 -z-10 -translate-x-1/2 tablet:hidden"
       />
       <DonationWidget support={support} />
+      <a
+        href={donateHref}
+        class="mt-3 flex min-h-tap w-fit items-center px-2 type-button text-text-heading underline underline-offset-5 tablet:px-0"
+      >
+        {t["support.more"]}
+      </a>
     </div>
   </div>
 </section>
 
 <style>
   @reference "../../../styles/global.css";
-
-  /* Without Life at AMIR between them, Support keeps its distance from the navy band */
-  :global(#events) + .support {
-    margin-top: var(--space-16);
-
-    @variant tablet {
-      margin-top: var(--space-20);
-    }
-
-    @variant desktop {
-      margin-top: var(--space-24);
-    }
-  }
 
   .support {
     margin-top: calc(var(--space-8) * -1);

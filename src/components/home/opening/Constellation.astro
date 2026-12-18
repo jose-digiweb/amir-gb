@@ -1,7 +1,5 @@
 ---
 // Dependencies
-import { getLocale, getTranslations } from "../../../i18n/helpers";
-import { getValueChips } from "../../../site/helpers";
 import { CONSTELLATION_PHOTO_SIZES } from "./constants";
 
 // Components
@@ -10,16 +8,16 @@ import CentreDisc from "../../opening/CentreDisc.astro";
 import JoinedHands from "../../opening/JoinedHands.astro";
 import OpeningDrawing from "../../opening/OpeningDrawing.astro";
 import Sparkles from "../../opening/Sparkles.astro";
-import StarChip from "../../opening/StarChip.astro";
 import StitchedThread from "../../opening/StitchedThread.astro";
 import ConstellationDisc from "./ConstellationDisc.astro";
+import ConstellationLink from "./ConstellationLink.astro";
 
 // Types
 import type { ConstellationLayout } from "./types";
 
 /**
  * The {@link Props} type
- * @description The props of the Constellation component, the joined hands in a ring of beads with the services and values round them
+ * @description The props of the Constellation component, the joined hands in a ring of beads with the six help services round them
  */
 type Props = {
   /** The screen size's drawing. */
@@ -30,11 +28,9 @@ type Props = {
   class?: string;
 };
 
-// Read the drawing, name its threads and its values in the page's language
+// Read the drawing and name its threads
 const { layout, id, class: className } = Astro.props;
-const t = getTranslations(getLocale(Astro.currentLocale));
 const threads = layout.threads.paths.map((path, index) => ({ path, id: `${id}-thread-${index}` }));
-const pills = getValueChips(layout.pills, t);
 ---
 
 <OpeningDrawing frame={layout.frame} dots={layout.dots} id={id} class={className}>
@@ -53,10 +49,6 @@ const pills = getValueChips(layout.pills, t);
   <CentreDisc disc={layout.photo}>
     <JoinedHands sizes={CONSTELLATION_PHOTO_SIZES} />
   </CentreDisc>
-  {layout.discs.map((disc) => (
-    <ConstellationDisc disc={disc} hasLabel={layout.hasLabels} />
-  ))}
-  {pills.map((pill) => (
-    <StarChip x={pill.x} y={pill.y} label={pill.label} />
-  ))}
+  {layout.isLinked ? layout.discs.map((disc) => <ConstellationLink disc={disc} />) : null}
+  {layout.isLinked ? null : layout.discs.map((disc) => <ConstellationDisc disc={disc} />)}
 </OpeningDrawing>

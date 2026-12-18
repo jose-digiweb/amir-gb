@@ -24,19 +24,19 @@ const t = getTranslations(locale);
 const homeHref = getRelativeLocaleUrl(locale, ROUTE.HOME);
 ---
 
-<a href={homeHref} aria-label={t["site.home"]} class="flex h-10 shrink-0 items-center">
+<a href={homeHref} aria-label={t["site.home"]} class="flex h-tap shrink-0 items-center">
   <img
     src={logoColour.src}
     width={logoColour.width}
     height={logoColour.height}
     alt=""
-    class:list={["h-full w-auto", { hidden: reverse, "dark:hidden": !reverse }]}
+    class:list={["h-10 w-auto", { hidden: reverse, "dark:hidden": !reverse }]}
   />
   <img
     src={logoReverse.src}
     width={logoReverse.width}
     height={logoReverse.height}
     alt=""
-    class:list={["h-full w-auto", { "hidden dark:block": !reverse }]}
+    class:list={["h-10 w-auto", { "hidden dark:block": !reverse }]}
   />
 </a>

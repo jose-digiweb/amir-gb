@@ -1,7 +1,7 @@
 // Dependencies
 import { getTranslations } from "../../i18n/helpers";
-import { CONTACT } from "../../site/constants";
-import { ASK_MESSAGE_PARAM, GET_HELP_PLACEHOLDER, HELP_AREA_ITEM, HELP_AREAS } from "./constants";
+import { getWhatsAppHref } from "../../site/helpers";
+import { GET_HELP_PLACEHOLDER, HELP_AREA_ITEM, HELP_AREAS } from "./constants";
 
 // Types
 import type { Locale } from "../../i18n/types";
@@ -17,16 +17,6 @@ import type { HelpAreaView } from "./types";
  */
 export function fillPlaceholder(template: string, placeholder: string, value: string): string {
   return template.replace(placeholder, value);
-}
-
-/**
- * The {@link getAskHref} helper
- * @description A WhatsApp link to AMIR-GB with a message already typed
- * @param {string} message - The message the visitor starts with
- * @returns {string} The link
- */
-export function getAskHref(message: string): string {
-  return `${CONTACT.WHATSAPP_HREF}?${ASK_MESSAGE_PARAM}=${encodeURIComponent(message)}`;
 }
 
 /**
@@ -47,7 +37,7 @@ export function getHelpAreaViews(locale: Locale): HelpAreaView[] {
       tint: area.tint,
       title,
       points: area.points.map((point) => t[point]),
-      askHref: getAskHref(message),
+      askHref: getWhatsAppHref(message),
     };
   });
 }

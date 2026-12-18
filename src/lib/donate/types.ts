@@ -82,6 +82,7 @@ export type DonateFormCopy = {
   taking: string;
   secure: string;
   secureMonthly: string;
+  noAmount: string;
   tooSmall: string;
   notAnAmount: string;
   tooLarge: string;

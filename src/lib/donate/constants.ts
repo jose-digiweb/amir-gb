@@ -34,6 +34,7 @@ export const FREQUENCIES = [FREQUENCY.ONCE, FREQUENCY.MONTHLY] as const;
  * @description Why a gift could not go to Stripe: an amount under the smallest or over the largest, or Stripe not answering
  */
 export const DONATE_ERROR = {
+  NO_AMOUNT: "no-amount",
   TOO_SMALL: "too-small",
   TOO_LARGE: "too-large",
   NOT_AN_AMOUNT: "not-an-amount",

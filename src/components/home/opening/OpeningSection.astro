@@ -3,7 +3,8 @@
 import { ArrowRight, MessageCircle } from "@lucide/astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
-import { CONTACT, ROUTE } from "../../../site/constants";
+import { ROUTE } from "../../../site/constants";
+import { getWhatsAppHref } from "../../../site/helpers";
 import { BUTTON_SIZE, BUTTON_TONE } from "../../ui/constants";
 import {
   DESKTOP_CONSTELLATION,
@@ -13,21 +14,22 @@ import {
 } from "./constants";
 
 // Components
-import WhatsAppHelpLink from "../../site/WhatsAppHelpLink.astro";
 import Button from "../../ui/Button.astro";
 import Opener from "../../ui/Opener.astro";
 import OpenerDots from "../OpenerDots.astro";
 import Constellation from "./Constellation.astro";
+import OpenNowLine from "./OpenNowLine.astro";
 
 /**
  * The {@link Props} type
- * @description The props of the OpeningSection component: the greeting, the title, Join AMIR-GB and the woven constellation
+ * @description The props of the OpeningSection component: the greeting, the title, WhatsApp help first and Join in second, whether AMIR-GB answers now, and the woven constellation
  */
 type Props = Record<string, never>;
 
-// Prepare the copy and the join link in the page's language
+// Prepare the copy, the WhatsApp chat with its greeting typed, and the join link in the page's language
 const locale = getLocale(Astro.currentLocale);
 const t = getTranslations(locale);
+const whatsappHref = getWhatsAppHref(t["contact.whatsappGreeting"]);
 const joinHref = getRelativeLocaleUrl(locale, ROUTE.JOIN);
 ---
 
@@ -46,7 +48,7 @@ const joinHref = getRelativeLocaleUrl(locale, ROUTE.JOIN);
   <Constellation
     layout={TABLET_CONSTELLATION}
     id="opening-tablet"
-    class="absolute top-0 right-0 -z-10 hidden h-full w-auto tablet:block desktop:hidden"
+    class="opening-tablet absolute top-0 right-0 -z-10 hidden h-full w-auto tablet:block desktop:hidden"
   />
   <Constellation
     layout={DESKTOP_CONSTELLATION}
@@ -65,24 +67,25 @@ const joinHref = getRelativeLocaleUrl(locale, ROUTE.JOIN);
     <p class="type-body text-pretty text-text tablet:max-w-sm desktop:max-w-md desktop:type-lead">
       {t["opening.text"]}
     </p>
-    <div class="mt-3 flex flex-col gap-3 tablet:mt-0 tablet:items-start tablet:gap-2 desktop:flex-row desktop:items-center desktop:gap-8">
-      <Button href={joinHref} block class="tablet:w-auto">
-        {t["opening.join"]}
-        <ArrowRight />
-      </Button>
-      <Button
-        href={CONTACT.WHATSAPP_HREF}
-        tone={BUTTON_TONE.OUTLINE}
-        size={BUTTON_SIZE.COMPACT}
-        block
-        class="tablet:hidden"
-      >
+    <div class="mt-3 flex flex-col gap-3 tablet:mt-0 tablet:flex-row tablet:flex-wrap tablet:items-center desktop:gap-4">
+      <Button href={whatsappHref} block class="tablet:w-auto">
         <MessageCircle />
         {t["contact.whatsappHelp"]}
       </Button>
-      <div class="hidden tablet:block">
-        <WhatsAppHelpLink />
+      <div class="flex flex-col gap-1 tablet:order-last tablet:max-w-xs tablet:basis-full tablet:pt-1 desktop:max-w-md">
+        <OpenNowLine />
+        <p class="type-small text-pretty text-text-muted">{t["opening.reassure"]}</p>
       </div>
+      <Button
+        href={joinHref}
+        tone={BUTTON_TONE.OUTLINE}
+        size={BUTTON_SIZE.COMPACT}
+        block
+        class="mt-1 tablet:mt-0 tablet:w-auto"
+      >
+        {t["opening.join"]}
+        <ArrowRight />
+      </Button>
     </div>
   </div>
 </section>
@@ -94,5 +97,10 @@ const joinHref = getRelativeLocaleUrl(locale, ROUTE.JOIN);
     @variant desktop {
       height: calc(100svh - var(--space-8));
     }
+  }
+
+  /* Below the 834 board the drawing narrows, so its left discs (40% in) stay clear of the buttons, which end about 350 in */
+  .opening :global(.opening-tablet) {
+    max-width: calc(100vw * 1.97 - var(--spacing) * 202);
   }
 </style>

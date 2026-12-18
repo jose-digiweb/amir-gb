@@ -1,8 +1,10 @@
 ---
 // Dependencies
-import { Repeat } from "@lucide/astro";
+import { MapPin, Repeat } from "@lucide/astro";
+import { INTL_LOCALE } from "../../../i18n/constants";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
 import { TILE_COLOUR } from "../../../lib/content/constants";
+import { getWeeklyActivityAnchor, getWeeklyNextTexts, getWeeklyPlace } from "../../events/helpers";
 
 // Components
 import DutchOnlyMark from "../../site/DutchOnlyMark.astro";
@@ -12,24 +14,30 @@ import type { WeeklyActivity } from "../../../lib/content/types";
 
 /**
  * The {@link Props} type
- * @description The props of the WeeklyTile component, a weekly activity as a tinted tile with its day and times
+ * @description The props of the WeeklyTile component, a weekly activity as a tinted tile with its day, times, place and next date, opening the activity on the events page
  */
 type Props = {
   /** The weekly activity. */
   activity: WeeklyActivity;
-  /** Where the tile goes. */
+  /** The events page's address. */
   href: string;
+  /** The moment the page renders, to work out the next date from. */
+  now: Date;
 };
 
-// Read the activity and write its day and times in the page's language
-const { activity, href } = Astro.props;
-const t = getTranslations(getLocale(Astro.currentLocale));
+// Read the activity and write its day, times, place and next date in the page's language
+const { activity, href, now } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 const day = t[`weekly.${activity.weekday}`];
 const times = `${activity.startTime} ${t["weekly.until"]} ${activity.endTime}`;
+const place = getWeeklyPlace(activity, t);
+const next = getWeeklyNextTexts(activity, now, INTL_LOCALE[locale], t);
+const activityHref = `${href}#${getWeeklyActivityAnchor(activity)}`;
 ---
 
 <a
-  href={href}
+  href={activityHref}
   class:list={[
     "flex min-h-42 touch-manipulation flex-col justify-between gap-3 rounded-lg p-4 text-text-heading transition-[translate,scale] duration-fast ease-standard select-none hover:-translate-y-1 active:scale-98 tablet:p-5 desktop:h-105 desktop:p-6",
     {
@@ -54,5 +62,10 @@ const times = `${activity.startTime} ${t["weekly.until"]} ${activity.endTime}`;
       <br />
       {times}
     </span>
+    <span class="flex items-start gap-1.5 type-small font-semibold opacity-85 desktop:type-body-sm desktop:font-semibold">
+      <MapPin class="mt-0.5 size-icon-sm shrink-0" />
+      {place}
+    </span>
+    <span class="hidden type-small font-semibold opacity-75 desktop:block">{next.long}</span>
   </div>
 </a>

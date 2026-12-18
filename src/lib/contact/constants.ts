@@ -103,6 +103,15 @@ export const OPENING_STATUS = {
 } as const;
 
 /**
+ * The {@link OPEN_NOW_LINE} constant
+ * @description The data attributes of a one-line open or closed status, filled in once the page knows the time
+ */
+export const OPEN_NOW_LINE = {
+  ROOT: "[data-open-now]",
+  CHANGE: "[data-open-now-change]",
+} as const;
+
+/**
  * The {@link QR_CODE} constant
  * @description The WhatsApp QR code: its error correction and the quiet margin around it, in modules
  */

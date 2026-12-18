@@ -1,6 +1,13 @@
 // Dependencies
 import { getDayMonth } from "../../../lib/events/helpers";
-import { STORY_CSS, STORY_LABEL_SEPARATOR, STORY_LAYOUT, STORY_WALL } from "./constants";
+import {
+  STORY_CSS,
+  STORY_LABEL_SEPARATOR,
+  STORY_LAYOUT,
+  STORY_PHOTO_RATIO,
+  STORY_SIZES_MEDIA,
+  STORY_WALL,
+} from "./constants";
 
 // Types
 import type { StoryLayout, StoryWallPattern, StoryWallPlan } from "./types";
@@ -38,10 +45,60 @@ function pickPattern(count: number, allowed: StoryWallPattern[]): StoryWallPatte
 }
 
 /**
+ * The {@link sumRows} helper
+ * @description Adds up the heights of a run of a wall's rows
+ * @param {number[]} rows - The rows' heights, in fractions
+ * @returns {number} Their total height
+ */
+function sumRows(rows: number[]): number {
+  return rows.reduce((total, row) => total + row, 0);
+}
+
+/**
+ * The {@link getTileCoverShare} helper
+ * @description How wide a tile's photo is drawn as a share of the wall's width, once it covers the tile's full height
+ * @param {StoryWallPattern} pattern - The wall the tile sits in
+ * @param {string} area - The tile's grid area: row start, column start, row end, column end
+ * @returns {number} The share of the wall's width, from 0 up
+ */
+function getTileCoverShare(pattern: StoryWallPattern, area: string): number {
+  // Read the tile's rows and columns from its grid area
+  const [rowStart, columnStart, rowEnd, columnEnd] = area.split("/").map(Number);
+  const rows = pattern.rows.split(" ").map((row) => Number.parseFloat(row));
+
+  // The tile's height as a share of the wall's width, through the wall's proportions
+  const [ratioWidth, ratioHeight] = pattern.ratio.split("/").map(Number);
+  const heightShare =
+    (sumRows(rows.slice(rowStart - 1, rowEnd - 1)) / sumRows(rows)) * (ratioHeight / ratioWidth);
+
+  // The photo is as wide as the tile, or wider when it has to cover the tile's height
+  return Math.max((columnEnd - columnStart) / pattern.columns, heightShare * STORY_PHOTO_RATIO);
+}
+
+/**
+ * The {@link getTileSizes} helper
+ * @description A photo wall tile's sizes attribute, from its place on each screen size's wall
+ * @param {StoryWallPattern[]} patterns - The walls for phone, tablet and desktop
+ * @param {number} tile - The tile's position, newest first
+ * @returns {string} The sizes, desktop first
+ */
+function getTileSizes(patterns: StoryWallPattern[], tile: number): string {
+  // Each screen size's photo width in viewport widths, or none where the tile is hidden
+  const widths = patterns.map((pattern, index) => {
+    const area = pattern.areas[tile];
+    const share = area ? getTileCoverShare(pattern, area) : 0;
+    return `${STORY_SIZES_MEDIA[index]}${Math.ceil(share * 100)}vw`;
+  });
+
+  // The browser reads the widest screen's condition first
+  return widths.toReversed().join(", ");
+}
+
+/**
  * The {@link planStoryWall} helper
  * @description Places the stories on the photo wall for phone, tablet and desktop, hiding the ones a wall has no place for
  * @param {number} count - How many stories there are
- * @returns {StoryWallPlan} The grid's and each tile's custom properties
+ * @returns {StoryWallPlan} The grid's and each tile's custom properties, and each tile's photo sizes
  */
 export function planStoryWall(count: number): StoryWallPlan {
   const patterns = [
@@ -69,8 +126,11 @@ export function planStoryWall(count: number): StoryWallPlan {
       .join("; "),
   );
 
+  // Each tile's photo sizes, so a tall tile gets a photo wide enough to cover it
+  const sizes = Array.from({ length: count }, (_, tile) => getTileSizes(patterns, tile));
+
   // The wall, ready to render
-  return { grid, tiles };
+  return { grid, tiles, sizes };
 }
 
 /**

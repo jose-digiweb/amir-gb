@@ -1,0 +1,45 @@
+---
+// Dependencies
+import { getLocale, getTranslations } from "../../../i18n/helpers";
+
+/**
+ * The {@link Props} type
+ * @description The props of the OpenNowLine component, the opening's quiet line that says, once the page knows the time, whether AMIR-GB answers now and when that changes
+ */
+type Props = Record<string, never>;
+
+// Read the line's copy in the page's language; the script picks the sentence
+const t = getTranslations(getLocale(Astro.currentLocale));
+---
+
+<p
+  data-open-now
+  data-closes-at={t["contactPage.closesAt"]}
+  data-opens-today={t["contactPage.opensToday"]}
+  data-opens-tomorrow={t["contactPage.opensTomorrow"]}
+  data-opens-on={t["contactPage.opensOn"]}
+  class="group flex min-h-lh items-center gap-2 type-small text-text-muted"
+>
+  <span
+    aria-hidden="true"
+    class="hidden size-2 shrink-0 rounded-full group-data-state:block group-data-[state=closed]:inset-ring-2 group-data-[state=closed]:inset-ring-text-muted group-data-[state=open]:bg-success"
+  ></span>
+  <span class="hidden font-semibold text-text-heading group-data-[state=open]:inline">
+    {t["contactPage.openNow"]}
+  </span>
+  <span class="hidden font-semibold text-text-heading group-data-[state=closed]:inline">
+    {t["contactPage.closedNow"]}
+  </span>
+  <span aria-hidden="true" class="hidden group-data-state:inline">
+    ·
+  </span>
+  <span data-open-now-change></span>
+</p>
+
+<script>
+  // Dependencies
+  import { enableOpenNowLine } from "../../../lib/contact/helpers";
+
+  // Show whether AMIR-GB answers now, in the visitor's own time
+  enableOpenNowLine();
+</script>

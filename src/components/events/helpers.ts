@@ -3,7 +3,12 @@ import { DAY_MS, WEEKDAYS } from "../../lib/content/constants";
 import { getEventDay } from "../../lib/content/helpers";
 import { WEEKDAY_STYLE } from "../../lib/events/constants";
 import { getNextWeeklyDay, getShortWeekday, getWeekdayDate } from "../../lib/events/helpers";
-import { EVENTS_PLACEHOLDER, WEEK_REFERENCE_MONDAY, WEEK_STOP_LETTERS } from "./constants";
+import {
+  EVENTS_PLACEHOLDER,
+  WEEK_REFERENCE_MONDAY,
+  WEEK_STOP_LETTERS,
+  WEEKLY_ACTIVITY_ANCHOR,
+} from "./constants";
 
 // Types
 import type { Translations } from "../../i18n/types";
@@ -137,4 +142,25 @@ export function getWeeklyNextTexts(
       getWeekdayDate(next, locale, WEEKDAY_STYLE.SHORT),
     ),
   };
+}
+
+/**
+ * The {@link getWeeklyActivityAnchor} helper
+ * @description The id a weekly activity's tile has on the events page, so a link can open the page at it
+ * @param {WeeklyActivity} activity - The weekly activity
+ * @returns {string} The id, such as activity-01HX
+ */
+export function getWeeklyActivityAnchor(activity: WeeklyActivity): string {
+  return `${WEEKLY_ACTIVITY_ANCHOR}${activity.id}`;
+}
+
+/**
+ * The {@link getWeeklyPlace} helper
+ * @description Where a weekly activity happens, or the visible placeholder while AMIR has not named the place
+ * @param {WeeklyActivity} activity - The weekly activity
+ * @param {Translations} t - The page's copy
+ * @returns {string} The place, or the placeholder
+ */
+export function getWeeklyPlace(activity: WeeklyActivity, t: Translations): string {
+  return activity.place ?? t["weekly.placePending"];
 }

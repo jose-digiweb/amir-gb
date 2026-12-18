@@ -2,21 +2,22 @@
 // Dependencies
 import { ChevronRight, MessageCircle } from "@lucide/astro";
 import { getLocale, getTranslations } from "../../../i18n/helpers";
-import { CONTACT } from "../../../site/constants";
+import { getWhatsAppHref } from "../../../site/helpers";
 
 /**
  * The {@link Props} type
- * @description The props of the HelpNotSureRow component, the phone's row under the launcher that opens WhatsApp for anyone who does not know where to start
+ * @description The props of the HelpNotSureRow component, the row under the help tiles that opens WhatsApp, with a greeting typed, for anyone who does not know where to start
  */
 type Props = Record<string, never>;
 
-// Read the row's copy in the page's language
+// Read the row's copy and the chat's greeting in the page's language
 const t = getTranslations(getLocale(Astro.currentLocale));
+const whatsappHref = getWhatsAppHref(t["contact.whatsappGreeting"]);
 ---
 
 <a
-  href={CONTACT.WHATSAPP_HREF}
-  class="mt-3 flex touch-manipulation items-center gap-4 rounded-lg bg-surface px-4 py-3 text-text-heading inset-ring inset-ring-border transition-[scale] duration-fast ease-standard select-none active:scale-98"
+  href={whatsappHref}
+  class="flex touch-manipulation items-center gap-4 rounded-lg bg-surface px-4 py-3 text-text-heading inset-ring inset-ring-border transition-[scale] duration-fast ease-standard select-none active:scale-98"
 >
   <span class="grid size-11 shrink-0 place-items-center rounded-full bg-tint-gold">
     <MessageCircle class="size-icon-md" />

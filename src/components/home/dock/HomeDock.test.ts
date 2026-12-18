@@ -3,6 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import { nl } from "../../../i18n/translations/nl";
 import { CONTACT } from "../../../site/constants";
+import { getWhatsAppHref } from "../../../site/helpers";
 import HomeDock from "./HomeDock.astro";
 
 /**
@@ -17,11 +18,11 @@ async function render(component: Parameters<AstroContainer["renderToString"]>[0]
 }
 
 describe("HomeDock", () => {
-  it("is a labelled region with WhatsApp and Call", async () => {
+  it("is a labelled region with WhatsApp, opened with a greeting, and Call", async () => {
     const html = await render(HomeDock);
     expect(html).toContain('role="region"');
     expect(html).toContain(`aria-label="${nl["dock.label"]}"`);
-    expect(html).toContain(`href="${CONTACT.WHATSAPP_HREF}"`);
+    expect(html).toContain(`href="${getWhatsAppHref(nl["contact.whatsappGreeting"])}"`);
     expect(html).toContain(`href="${CONTACT.PHONE_HREF}"`);
     expect(html).toContain(`aria-label="${nl["contact.call"]}"`);
   });

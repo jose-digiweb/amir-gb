@@ -1,0 +1,20 @@
+---
+/**
+ * The {@link Props} type
+ * @description The props of the TrustFact component, one money rule in How we work: its name and its sentence
+ */
+type Props = {
+  /** The rule's name. */
+  title: string;
+  /** The rule in one sentence. */
+  text: string;
+};
+
+// Read the rule
+const { title, text } = Astro.props;
+---
+
+<li class="flex flex-col gap-1 border-t border-border pt-4">
+  <h3 class="type-h4 text-balance text-text-heading">{title}</h3>
+  <p class="type-small text-pretty text-text-muted">{text}</p>
+</li>

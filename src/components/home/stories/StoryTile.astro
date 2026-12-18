@@ -19,10 +19,12 @@ type Props = {
   class?: string;
   /** Its place on the photo wall, as custom properties. */
   style?: string;
+  /** How wide its photo is drawn on each screen size. */
+  sizes: string;
 };
 
 // Read the story and where the tile sits
-const { story, class: className, style } = Astro.props;
+const { story, class: className, style, sizes } = Astro.props;
 ---
 
 <a
@@ -36,12 +38,12 @@ const { story, class: className, style } = Astro.props;
   <Image
     image={story.image}
     alt=""
-    sizes="(min-width: 1180px) 300px, (min-width: 700px) 250px, 50vw"
+    sizes={sizes}
     loading="lazy"
     class="absolute inset-0 size-full object-cover"
   />
-  <span class="absolute bottom-3 left-3 inline-flex min-h-7 items-center rounded-pill bg-surface px-3 type-tag text-text-heading desktop:bottom-3.5 desktop:left-3.5">
+  <h3 class="absolute bottom-3 left-3 inline-flex min-h-7 items-center rounded-pill bg-surface px-3 type-tag text-text-heading desktop:bottom-3.5 desktop:left-3.5">
     {story.title}
     {story.isDutchOnly ? <DutchOnlyMark /> : null}
-  </span>
+  </h3>
 </a>

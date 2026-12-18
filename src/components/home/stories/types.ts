@@ -15,9 +15,10 @@ export type StoryLayout = (typeof STORY_LAYOUT)[keyof typeof STORY_LAYOUT];
 
 /**
  * The {@link StoryWallPlan} type
- * @description The photo wall's grid for each screen size, and each tile's place in it, as custom properties
+ * @description The photo wall's grid for each screen size, each tile's place in it as custom properties, and each tile's photo sizes
  */
 export type StoryWallPlan = {
   grid: string;
   tiles: string[];
+  sizes: string[];
 };
