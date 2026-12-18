@@ -1,11 +1,18 @@
 ---
 // Dependencies
-import { MessageCircle, Phone } from "@lucide/astro";
+import { ArrowUpRight, MessageCircle, Phone } from "@lucide/astro";
 import { STRIPE_PORTAL_URL } from "astro:env/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLocale, getTranslations } from "../../i18n/helpers";
-import { CONTACT, FOOTER_NAV, LEGAL, PREFETCH_ON_HOVER, ROUTE } from "../../site/constants";
-import { getLanguageLinks, getPageLinks } from "../../site/helpers";
+import {
+  CONTACT,
+  CREATOR,
+  FOOTER_NAV,
+  LEGAL,
+  PREFETCH_ON_HOVER,
+  ROUTE,
+} from "../../site/constants";
+import { fillCreditLine, getLanguageLinks, getPageLinks } from "../../site/helpers";
 import { BUTTON_TONE, ICON_BUTTON_TONE, OPENER_TONE } from "../ui/constants";
 import bridgeLine from "../../assets/brand/amir-gb_braid_white-gold.svg";
 
@@ -17,7 +24,7 @@ import SocialLinks from "./SocialLinks.astro";
 
 /**
  * The {@link Props} type
- * @description The props of the SiteFooter component: talk to us, the bridge line, the links, and the small print with the way to stop or change a monthly gift and the privacy page
+ * @description The props of the SiteFooter component: talk to us, the bridge line, the links, and the small print with the way to stop or change a monthly gift, the privacy page and the maker's credit
  */
 type Props = Record<string, never>;
 
@@ -28,6 +35,7 @@ const links = getPageLinks(FOOTER_NAV, locale, Astro.url.pathname);
 const languages = getLanguageLinks(locale, Astro.url.pathname);
 const donateHref = getRelativeLocaleUrl(locale, ROUTE.DONATE);
 const privacyHref = getRelativeLocaleUrl(locale, ROUTE.PRIVACY);
+const creditLine = fillCreditLine(t["footer.credit"]);
 const bridgeStyle = `background-image: url(${bridgeLine.src})`;
 ---
 
@@ -143,7 +151,17 @@ const bridgeStyle = `background-image: url(${bridgeLine.src})`;
           {t["footer.privacy"]}
         </a>
       </div>
-      <ul aria-label={t["language.label"]} class="ml-auto flex gap-1">
+      <a
+        href={CREATOR.HREF}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-tap items-center gap-1 underline underline-offset-3 tablet:ml-auto"
+      >
+        {creditLine}
+        <ArrowUpRight aria-hidden="true" class="size-icon-xs shrink-0" />
+        <span class="sr-only">{t["footer.newTab"]}</span>
+      </a>
+      <ul aria-label={t["language.label"]} class="ml-auto flex gap-1 tablet:ml-0">
         {languages.map((language) => (
           <li>
             <a

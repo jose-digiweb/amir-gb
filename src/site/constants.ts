@@ -111,6 +111,16 @@ export const CONTACT = {
 export const WHATSAPP_MESSAGE_PARAM = "text";
 
 /**
+ * The {@link CREATOR} constant
+ * @description The maker of the site, credited in the footer's small print on every page
+ */
+export const CREATOR = {
+  NAME: "furtadotech",
+  HREF: "https://github.com/jose-digiweb",
+  PLACEHOLDER: "{name}",
+} as const;
+
+/**
  * The {@link LEGAL} constant
  * @description The registered address and numbers shown in the footer's small print
  */
