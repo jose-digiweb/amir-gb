@@ -26,7 +26,7 @@ describe("design system files", () => {
   it.each(["amir-tokens.css", "amir-tailwind.css"])("%s is marked as generated", (file) => {
     const firstLine = read(`src/styles/design-system/${file}`).split("\n")[0];
     expect(firstLine).toContain("GENERATED");
-    expect(firstLine).toContain(`project/build/${file}`);
+    expect(firstLine).toContain(`build/${file}`);
   });
 });
 
