@@ -29,7 +29,7 @@ AMIR-GB is a Dutch association (vereniging) for migrants and the Guinea-Bissau c
 - **Ask before adding a dependency** that is not an official part of the stack above.
 - **Mobile first, always.** Much of the community uses only a phone. Design and build for 390px first; tablet (`tablet:`, 700px) and desktop (`desktop:`, 1180px) get their own layouts, not a stretched phone.
 - **Tokens only.** Never write a raw colour, pixel size or font name in a page or component. Use the design system's Tailwind classes (`bg-bg`, `text-text-heading`, `type-h1`, `p-4`, `rounded-pill`...). Spacing steps: 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32. Never the `dark:` variant for colour: the tokens switch light and dark. `pnpm test` fails on raw colours in `src/`.
-- **The design system files are generated.** Never edit `src/styles/design-system/*`. Changes go to the design system artifact first, then are copied here (README, "Design system files").
+- **The design system files are generated.** Never edit `src/styles/design-system/*`. Changes go to the design system first (kept outside this repository), then are copied here (README, "Design system files").
 - **Light and dark** follow the system setting; `data-theme="light"` or `"dark"` on `<html>` overrides either way. Check both.
 - **Languages.** Dutch is the default at the root, then English at `/en/`, then Portuguese at `/pt/`, through Astro's built-in i18n. Keep the default locale unprefixed: EmDash's admin breaks with `prefixDefaultLocale`.
 - **Copy in three languages.** Every piece of interface copy is written in Dutch, English and Portuguese (`src/i18n/translations/`); Dutch is the launch language. Add a new key to all three in the same change.

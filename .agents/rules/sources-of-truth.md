@@ -9,7 +9,7 @@
 - **The design system grows by agreement.** When a design really needs something the design system
   lacks (a token, a variant, a component), propose it to jose: what it is, why it belongs in the
   design system rather than the feature, and what the build does without it. He decides. Once
-  agreed, it lands in the design system artifact with its doc, and is copied here, before any
+  agreed, it lands in the design system with its doc, and is copied here, before any
   feature uses it. Never add one on your own, and never write one into a plan as settled.
 - **Read the design system's docs first.** Before touching colour, surfaces, elevation, type,
   motion or accessibility, read the part of the design system's README that owns it. The README
